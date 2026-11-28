@@ -6,7 +6,7 @@ using Android.Runtime;
 using Android.Views;
 using Avalonia.Android;
 using OpenUtau.Android.Audio;
-using OpenUtau.App;
+using OpenUtau.App.Views;
 using OpenUtau.Core;
 using Serilog;
 
@@ -33,15 +33,15 @@ public class MainActivity : AvaloniaMainActivity {
         if (resId > 0) {
             var pixels = Resources.GetDimensionPixelSize(resId);
             var density = Resources.DisplayMetrics.Density;
-            OpenUtau.App.App.StatusBarHeight = pixels / density;
+            global::OpenUtau.App.App.StatusBarHeight = pixels / density;
             Log.Information("Android status bar height: {Height:F0} DIP ({Pixels}px @ {Density:F1}x).",
-                OpenUtau.App.App.StatusBarHeight, pixels, density);
+                global::OpenUtau.App.App.StatusBarHeight, pixels, density);
         }
     }
 
     public override void OnBackPressed() {
         // 戻るボタンは、まず最前面の擬似ウィンドウを閉じる。
-        if (OpenUtau.App.Views.DialogHost.CloseTopOverlay()) {
+        if (DialogHost.CloseTopOverlay()) {
             return;
         }
         base.OnBackPressed();
