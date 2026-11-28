@@ -6,7 +6,6 @@ using Android.Runtime;
 using Android.Views;
 using Avalonia.Android;
 using OpenUtau.Android.Audio;
-using OpenUtau.App.Views;
 using OpenUtau.Core;
 using Serilog;
 
@@ -41,7 +40,7 @@ public class MainActivity : AvaloniaMainActivity {
 
     public override void OnBackPressed() {
         // 戻るボタンは、まず最前面の擬似ウィンドウを閉じる。
-        if (DialogHost.CloseTopOverlay()) {
+        if (global::OpenUtau.App.Views.DialogHost.CloseTopOverlay()) {
             return;
         }
         base.OnBackPressed();
