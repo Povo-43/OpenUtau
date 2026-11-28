@@ -46,6 +46,48 @@ public class MainActivity : AvaloniaMainActivity {
         base.OnBackPressed();
     }
 
+    // 物理キーボード（Bluetoothキーボード等）のイベントを Avalonia のビュー系に
+    // ディスパッチする。オーバーライドしないと Android システムがキーを奪い、
+    // ピアノロール等のショートカット（矢印キー、Space、Enter など）が効かなくなる。
+    public override bool OnKeyDown(Android.Views.Keycode keyCode, Android.Views.KeyEvent? e) {
+        var handled = base.OnKeyDown(keyCode, e);
+        Log.Information("MainActivity.OnKeyDown: key={KeyCode} handled={Handled}.", keyCode, handled);
+        return handled;
+    }
+
+    public override bool OnKeyUp(Android.Views.Keycode keyCode, Android.Views.KeyEvent? e) {
+        var handled = base.OnKeyUp(keyCode, e);
+        Log.Information("MainActivity.OnKeyUp: key={KeyCode} handled={Handled}.", keyCode, handled);
+        return handled;
+    }
+
+    protected override void OnPause() {
+        base.OnPause();
+        // バックグラウンドに回る際に再生を一時停止し、システムから「応答なし」判定を
+        // 避ける。OnResume で再開する。
+        try {
+            OpenUtau.Core.PlaybackManager.Inst?.AudioOutput?.Pause();
+        } catch {
+            // 再生中でない等、何もしない
+        }
+        Log.Information("MainActivity.OnPause.");
+    }
+
+    protected override void OnResume() {
+        base.OnResume();
+        Log.Information("MainActivity.OnResume.");
+    }
+
+    protected override void OnStop() {
+        base.OnStop();
+        Log.Information("MainActivity.OnStop.");
+    }
+
+    protected override void OnRestart() {
+        base.OnRestart();
+        Log.Information("MainActivity.OnRestart.");
+    }
+
     protected override void OnDestroy() {
         // 戻るボタン等で閉じたらプロセスごと終了する。Android はプロセスをキャッシュして
         // 再オープン時に使い回すが、その場合 Avalonia の App インスタンスやビューが前回の

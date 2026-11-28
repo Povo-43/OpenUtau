@@ -44,6 +44,12 @@ public partial class PianoRoll {
         // Get display density for UI scaling
         // Default to 1.0; tablet UI scaling can be refined later via Avalonia Screen API
         _displayDensity = 1.0;
+
+        // 物理キーボードイベントをこのコントロールで受け取るため、
+        // ビジュアルツリーに追加されたらフォーカスを取得する。
+        // (フォーカスを持たないと Android はキーイベントをシステムが処理し、
+        // ピアノロールの矢印キー/Space/Enter 等のショートカットが効かなくなる)
+        this.AttachedToVisualTree += (_, _) => this.Focus();
     }
 
     private void OnTouchPointerPressed(object? sender, PointerPressedEventArgs args) {

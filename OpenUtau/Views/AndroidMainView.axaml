@@ -4,11 +4,19 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              mc:Ignorable="d" d:DesignWidth="1200" d:DesignHeight="800"
              x:Class="OpenUtau.App.Views.AndroidMainView">
-  <Grid>
-    <TextBlock Text="OpenUtau for Android"
-               HorizontalAlignment="Center"
-               VerticalAlignment="Center"
-               FontSize="32"
-               FontWeight="Bold"/>
+  <Grid RowDefinitions="Auto,*">
+    <!--  Undo / Redo ツールバー（Android 版専用）-->
+    <ToolBar Grid.Row="0" Margin="8">
+      <Button Name="UndoButton" Content="元に戻す" Click="OnUndoClick" IsEnabled="False"/>
+      <Button Name="RedoButton" Content="やり直し" Click="OnRedoClick" IsEnabled="False"/>
+    </ToolBar>
+
+    <Grid Grid.Row="1">
+      <TextBlock Text="OpenUtau for Android"
+                 HorizontalAlignment="Center"
+                 VerticalAlignment="Center"
+                 FontSize="32"
+                 FontWeight="Bold"/>
+    </Grid>
   </Grid>
 </UserControl>
