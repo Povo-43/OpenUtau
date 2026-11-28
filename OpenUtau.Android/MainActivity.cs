@@ -49,13 +49,13 @@ public class MainActivity : AvaloniaMainActivity {
     // 物理キーボード（Bluetoothキーボード等）のイベントを Avalonia のビュー系に
     // ディスパッチする。オーバーライドしないと Android システムがキーを奪い、
     // ピアノロール等のショートカット（矢印キー、Space、Enter など）が効かなくなる。
-    public override bool OnKeyDown(Android.Views.Keycode keyCode, Android.Views.KeyEvent? e) {
+    public override bool OnKeyDown(global::Android.Views.Keycode keyCode, global::Android.Views.KeyEvent? e) {
         var handled = base.OnKeyDown(keyCode, e);
         Log.Information("MainActivity.OnKeyDown: key={KeyCode} handled={Handled}.", keyCode, handled);
         return handled;
     }
 
-    public override bool OnKeyUp(Android.Views.Keycode keyCode, Android.Views.KeyEvent? e) {
+    public override bool OnKeyUp(global::Android.Views.Keycode keyCode, global::Android.Views.KeyEvent? e) {
         var handled = base.OnKeyUp(keyCode, e);
         Log.Information("MainActivity.OnKeyUp: key={KeyCode} handled={Handled}.", keyCode, handled);
         return handled;
