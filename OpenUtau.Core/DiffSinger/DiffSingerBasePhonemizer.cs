@@ -44,9 +44,9 @@ namespace OpenUtau.Core.DiffSinger
                 localDsGeneration = globalDsGeneration;
                 _singerLoaded = _executeSetSinger(singer);
                 SetupYamlWatcher(rootPath);
-            } catch {
+            } catch (Exception e) {
+                Log.Error(e, "Failed to load DiffSinger singer; DiffSinger features disabled.");
                 _singerLoaded = false;
-                throw;
             }
         }
 

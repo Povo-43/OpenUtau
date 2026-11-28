@@ -29,14 +29,22 @@ namespace OpenUtau.Core {
         private static readonly Dictionary<int, OrtEpDevice> devices = initializeDevices();
 
         private static Dictionary<int, OrtEpDevice> initializeDevices() {
-            var env = OrtEnv.Instance();
-            var ortDevices = env.GetEpDevices();
+            try {
+                var env = OrtEnv.Instance();
+                var ortDevices = env.GetEpDevices();
 
-            return ortDevices
-                .Where(device => device.EpName.Contains("dml", StringComparison.OrdinalIgnoreCase))
-                .Select((device, index) => new { index, device })
-                .Where(x => !WindowsGpuDetector.IsIndirectDisplayAdapter(x.device.HardwareDevice.Metadata.Entries))
-                .ToDictionary(x => x.index, x => x.device);
+                return ortDevices
+                    .Where(device => device.EpName.Contains("dml", StringComparison.OrdinalIgnoreCase))
+                    .Select((device, index) => new { index, device })
+                    .Where(x => !WindowsGpuDetector.IsIndirectDisplayAdapter(x.device.HardwareDevice.Metadata.Entries))
+                    .ToDictionary(x => x.index, x => x.device);
+            } catch (Exception e) {
+                // ONNX Runtime native library (libonnxruntime.so) is not bundled on Android.
+                // Keep the class loadable so the app can start; DiffSinger features simply
+                // won't be available until the native library is packaged.
+                Log.Error(e, "Failed to initialize ONNX Runtime native library; DiffSinger disabled.");
+                return new Dictionary<int, OrtEpDevice>();
+            }
         }
 
         // ---- WebGPU plugin execution provider ----------------------------------
