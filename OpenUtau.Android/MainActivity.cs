@@ -6,6 +6,7 @@ using Android.Runtime;
 using Android.Views;
 using Avalonia.Android;
 using OpenUtau.Android.Audio;
+using OpenUtau.App;
 using OpenUtau.Core;
 using Serilog;
 
