@@ -1,368 +1,88 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:effects="clr-namespace:OpenUtau.Controls.Effects;assembly=OpenUtau"
-             xmlns:masks="clr-namespace:OpenUtau.Controls.Effects.Masks;assembly=OpenUtau"
-             xmlns:eff="clr-namespace:OpenUtau.Controls.Effects.Effects;assembly=OpenUtau"
-             xmlns:pipe="clr-namespace:OpenUtau.Controls.Effects.Pipeline;assembly=OpenUtau"
-             xmlns:lib="clr-namespace:OpenUtau.Controls.Effects;assembly=OpenUtau"
+             xmlns:effects="clr-namespace:OpenUtau.Controls.Effects"
              x:Class="OpenUtau.Views.EffectsDemoView"
              x:DataType="vm:EffectsDemoViewModel"
              xmlns:vm="clr-namespace:OpenUtau.ViewModels">
 
-    <UserControl.Resources>
-        <!-- プリセットリソース -->
-        <masks:ShapeMask x:Key="VignetteMask" Shape="Ellipse" UniformRadius="True" />
-        <masks:GradientMask x:Key="LinearFadeMask" Type="Linear">
-            <masks:GradientMask.Stops>
-                <GradientStopCollection>
-                    <GradientStop Color="#FFFFFFFF" Offset="0"/>
-                    <GradientStop Color="#00FFFFFF" Offset="1"/>
-                </GradientStopCollection>
-            </masks:GradientMask.Stops>
-        </masks:GradientMask>
-
-        <eff:GaussianBlurEffect x:Key="BlurEffect" Radius="8" Iterations="2" />
-        <eff:GlowEffect x:Key="GlowEffect" Radius="15" Color="Gold" Intensity="0.8" Threshold="0.3" />
-        <eff:HueSaturationLightnessEffect x:Key="HSLEffect" Hue="30" Saturation="1.5" Lightness="0.1" />
-        <eff:MeshWarpEffect x:Key="WarpEffect" Amplitude="15" Frequency="2" Mode="Ripple" />
-        <eff:DropShadowEffect x:Key="ShadowEffect" OffsetX="4" OffsetY="4" Radius="6" Color="Black" Opacity="0.5" />
-
-        <pipe:EffectPipeline x:Key="DreamyPipeline">
-            <pipe:EffectPipeline.Effects>
-                <eff:GaussianBlurEffect Radius="6" />
-                <eff:GlowEffect Radius="12" Color="White" Intensity="0.6" Threshold="0.4" />
-            </pipe:EffectPipeline.Effects>
-        </pipe:EffectPipeline>
-
-        <pipe:EffectPipeline x:Key="NeonPipeline">
-            <pipe:EffectPipeline.Effects>
-                <eff:HueSaturationLightnessEffect Hue="0" Saturation="2" Lightness="0.2" Colorize="True" />
-                <eff:GlowEffect Radius="20" Color="Cyan" Intensity="1.5" />
-                <eff:OuterGlowEffect Radius="25" Color="Cyan" Intensity="0.8" />
-            </pipe:EffectPipeline.Effects>
-        </pipe:EffectPipeline>
-    </UserControl.Resources>
-
     <ScrollViewer>
         <StackPanel Margin="20" Spacing="20">
-            <!-- ヘッダー -->
             <TextBlock Text="MaskedContent Effects Demo" FontSize="28" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,20"/>
+            
+            <TextBlock Text="Run the app to see live effects. This demo view shows the API structure." 
+                       FontSize="14" Foreground="Gray" HorizontalAlignment="Center" TextWrapping="Wrap" MaxWidth="600" Margin="0,0,0,20"/>
 
             <!-- デモ1: 基本マスク -->
             <Border BorderBrush="Gray" BorderThickness="1" CornerRadius="8" Padding="10">
-                <TextBlock Text="1. Basic Masks" FontSize="18" FontWeight="SemiBold" Margin="0,0,0,10"/>
-                <WrapPanel ItemWidth="200" ItemHeight="200" Spacing="10">
-                    <!-- 角丸矩形マスク -->
-                    <effects:MaskedContent Width="180" Height="180" Mask="{StaticResource VignetteMask}">
-                        <effects:MaskedContent.Content>
-                            <Image Source="avares://OpenUtau/Assets/portrait_placeholder.png" Stretch="UniformToFill"/>
-                        </effects:MaskedContent.Content>
-                    </effects:MaskedContent>
-
-                    <!-- グラデーションマスク -->
-                    <effects:MaskedContent Width="180" Height="180" Mask="{StaticResource LinearFadeMask}">
-                        <effects:MaskedContent.Content>
-                            <Border Background="LinearGradientBrush(0,0,1,1, #FF6B6B, #4ECDC4, #45B7D1)" CornerRadius="8"/>
-                        </effects:MaskedContent.Content>
-                    </effects:MaskedContent>
-
-                    <!-- テキストマスク -->
-                    <effects:MaskedContent Width="180" Height="180">
-                        <effects:MaskedContent.Mask>
-                            <masks:TextMask Text="OPEN" FontSize="60" FontWeight="Bold" Alignment="Center"/>
-                        </effects:MaskedContent.Mask>
-                        <effects:MaskedContent.Content>
-                            <Image Source="avares://OpenUtau/Assets/noise_texture.png" Stretch="UniformToFill"/>
-                        </effects:MaskedContent.Content>
-                    </effects:MaskedContent>
-
-                    <!-- 複合マスク -->
-                    <effects:MaskedContent Width="180" Height="180">
-                        <effects:MaskedContent.Mask>
-                            <masks:CompositeMask Mode="Intersect">
-                                <masks:ShapeMask Shape="Ellipse" UniformRadius="True"/>
-                                <masks:GradientMask Type="Radial" Center="0.5,0.5">
-                                    <masks:GradientMask.Stops>
-                                        <GradientStopCollection>
-                                            <GradientStop Color="#FFFFFFFF" Offset="0"/>
-                                            <GradientStop Color="#00FFFFFF" Offset="1"/>
-                                        </GradientStopCollection>
-                                    </masks:GradientMask.Stops>
-                                </masks:GradientMask>
-                            </masks:CompositeMask>
-                        </effects:MaskedContent.Mask>
-                        <effects:MaskedContent.Content>
-                            <Border Background="#FF6B6B" CornerRadius="8"/>
-                        </effects:MaskedContent.Content>
-                    </effects:MaskedContent>
-                </WrapPanel>
+                <TextBlock Text="1. Basic Masks (create in code)" FontSize="18" FontWeight="SemiBold" Margin="0,0,0,10"/>
+                <TextBlock Text="ShapeMask, GradientMask, TextMask, ImageMask, CompositeMask, FeatheredMask, InvertMask" 
+                           FontSize="12" Foreground="Gray" TextWrapping="Wrap" MaxWidth="600"/>
             </Border>
 
             <!-- デモ2: カラーエフェクト -->
             <Border BorderBrush="Gray" BorderThickness="1" CornerRadius="8" Padding="10">
                 <TextBlock Text="2. Color Effects" FontSize="18" FontWeight="SemiBold" Margin="0,0,0,10"/>
-                <WrapPanel ItemWidth="200" ItemHeight="200" Spacing="10">
-                    <effects:MaskedContent Width="180" Height="180" Effect="{StaticResource HSLEffect}">
-                        <effects:MaskedContent.Content>
-                            <Image Source="avares://OpenUtau/Assets/portrait_placeholder.png" Stretch="UniformToFill"/>
-                        </effects:MaskedContent.Content>
-                    </effects:MaskedContent>
-
-                    <effects:MaskedContent Width="180" Height="180">
-                        <effects:MaskedContent.Effect>
-                            <eff:GradientMapEffect>
-                                <eff:GradientMapEffect.Stops>
-                                    <GradientStopCollection>
-                                        <GradientStop Color="#000000" Offset="0"/>
-                                        <GradientStop Color="#FF6B6B" Offset="0.3"/>
-                                        <GradientStop Color="#4ECDC4" Offset="0.6"/>
-                                        <GradientStop Color="#FFE66D" Offset="1"/>
-                                    </GradientStopCollection>
-                                </eff:GradientMapEffect.Stops>
-                            </eff:GradientMapEffect>
-                        </effects:MaskedContent.Effect>
-                        <effects:MaskedContent.Content>
-                            <Image Source="avares://OpenUtau/Assets/portrait_placeholder.png" Stretch="UniformToFill"/>
-                        </effects:MaskedContent.Content>
-                    </effects:MaskedContent>
-
-                    <effects:MaskedContent Width="180" Height="180">
-                        <effects:MaskedContent.Effect>
-                            <eff:PosterizeEffect Levels="6"/>
-                        </effects:MaskedContent.Effect>
-                        <effects:MaskedContent.Content>
-                            <Image Source="avares://OpenUtau/Assets/portrait_placeholder.png" Stretch="UniformToFill"/>
-                        </effects:MaskedContent.Content>
-                    </effects:MaskedContent>
-
-                    <effects:MaskedContent Width="180" Height="180">
-                        <effects:MaskedContent.Effect>
-                            <eff:ThresholdEffect Threshold="0.5" HighColor="White" LowColor="Black"/>
-                        </effects:MaskedContent.Effect>
-                        <effects:MaskedContent.Content>
-                            <Image Source="avares://OpenUtau/Assets/portrait_placeholder.png" Stretch="UniformToFill"/>
-                        </effects:MaskedContent.Content>
-                    </effects:MaskedContent>
-                </WrapPanel>
+                <TextBlock Text="ColorMatrixEffect (HueRotate, Saturation, BrightnessContrast), HSL, GradientMap, Posterize, Threshold" 
+                           FontSize="12" Foreground="Gray" TextWrapping="Wrap" MaxWidth="600"/>
             </Border>
 
             <!-- デモ3: ブラー・歪み -->
             <Border BorderBrush="Gray" BorderThickness="1" CornerRadius="8" Padding="10">
                 <TextBlock Text="3. Blur & Distort" FontSize="18" FontWeight="SemiBold" Margin="0,0,0,10"/>
-                <WrapPanel ItemWidth="200" ItemHeight="200" Spacing="10">
-                    <effects:MaskedContent Width="180" Height="180" Effect="{StaticResource BlurEffect}">
-                        <effects:MaskedContent.Content>
-                            <TextBlock Text="Blurred Text" FontSize="32" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="White"/>
-                        </effects:MaskedContent.Content>
-                    </effects:MaskedContent>
-
-                    <effects:MaskedContent Width="180" Height="180" Effect="{StaticResource WarpEffect}">
-                        <effects:MaskedContent.Content>
-                            <Border Background="LinearGradientBrush(0,0,1,1, #FF6B6B, #4ECDC4)">
-                                <TextBlock Text="Warped" FontSize="28" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="White"/>
-                            </Border>
-                        </effects:MaskedContent.Content>
-                    </effects:MaskedContent>
-
-                    <effects:MaskedContent Width="180" Height="180">
-                        <effects:MaskedContent.Effect>
-                            <eff:RippleEffect Amplitude="12" Frequency="8" Center="0.5,0.5"/>
-                        </effects:MaskedContent.Effect>
-                        <effects:MaskedContent.Content>
-                            <Image Source="avares://OpenUtau/Assets/portrait_placeholder.png" Stretch="UniformToFill"/>
-                        </effects:MaskedContent.Content>
-                    </effects:MaskedContent>
-
-                    <effects:MaskedContent Width="180" Height="180">
-                        <effects:MaskedContent.Effect>
-                            <eff:PerspectiveTransformEffect TopLeft="0,0" TopRight="1,0.1" BottomRight="1,1" BottomLeft="0,0.9"/>
-                        </effects:MaskedContent.Effect>
-                        <effects:MaskedContent.Content>
-                            <Border Background="#FF6B6B">
-                                <TextBlock Text="Perspective" FontSize="24" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="White"/>
-                            </Border>
-                        </effects:MaskedContent.Content>
-                    </effects:MaskedContent>
-                </WrapPanel>
+                <TextBlock Text="GaussianBlur, MotionBlur, MeshWarp (Sine/Ripple/Twist), Ripple, PerspectiveTransform" 
+                           FontSize="12" Foreground="Gray" TextWrapping="Wrap" MaxWidth="600"/>
             </Border>
 
             <!-- デモ4: 光学効果 -->
             <Border BorderBrush="Gray" BorderThickness="1" CornerRadius="8" Padding="10">
                 <TextBlock Text="4. Light & Shadow" FontSize="18" FontWeight="SemiBold" Margin="0,0,0,10"/>
-                <WrapPanel ItemWidth="200" ItemHeight="200" Spacing="10">
-                    <effects:MaskedContent Width="180" Height="180" Effect="{StaticResource GlowEffect}">
-                        <effects:MaskedContent.Content>
-                            <Ellipse Width="80" Height="80" Fill="Gold"/>
-                        </effects:MaskedContent.Content>
-                    </effects:MaskedContent>
-
-                    <effects:MaskedContent Width="180" Height="180" Effect="{StaticResource ShadowEffect}">
-                        <effects:MaskedContent.Content>
-                            <Border Width="100" Height="100" Background="White" CornerRadius="10"/>
-                        </effects:MaskedContent.Content>
-                    </effects:MaskedContent>
-
-                    <effects:MaskedContent Width="180" Height="180">
-                        <effects:MaskedContent.Effect>
-                            <eff:OuterGlowEffect Radius="15" Color="Lime" Intensity="1"/>
-                        </effects:MaskedContent.Effect>
-                        <effects:MaskedContent.Content>
-                            <TextBlock Text="OUTER GLOW" FontSize="20" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="White"/>
-                        </effects:MaskedContent.Content>
-                    </effects:MaskedContent>
-
-                    <effects:MaskedContent Width="180" Height="180">
-                        <effects:MaskedContent.Effect>
-                            <eff:BevelEmbossEffect Depth="150" Direction="135" Size="8"/>
-                        </effects:MaskedContent.Effect>
-                        <effects:MaskedContent.Content>
-                            <Ellipse Width="100" Height="100" Fill="#CCCCCC"/>
-                        </effects:MaskedContent.Content>
-                    </effects:MaskedContent>
-                </WrapPanel>
+                <TextBlock Text="Glow, DropShadow, OuterGlow, InnerGlow, BevelEmboss" 
+                           FontSize="12" Foreground="Gray" TextWrapping="Wrap" MaxWidth="600"/>
             </Border>
 
             <!-- デモ5: パイプライン合成 -->
             <Border BorderBrush="Gray" BorderThickness="1" CornerRadius="8" Padding="10">
                 <TextBlock Text="5. Effect Pipelines" FontSize="18" FontWeight="SemiBold" Margin="0,0,0,10"/>
-                <WrapPanel ItemWidth="200" ItemHeight="200" Spacing="10">
-                    <effects:MaskedContent Width="180" Height="180" Effect="{StaticResource DreamyPipeline}">
-                        <effects:MaskedContent.Content>
-                            <Image Source="avares://OpenUtau/Assets/portrait_placeholder.png" Stretch="UniformToFill"/>
-                        </effects:MaskedContent.Content>
-                    </effects:MaskedContent>
-
-                    <effects:MaskedContent Width="180" Height="180" Effect="{StaticResource NeonPipeline}">
-                        <effects:MaskedContent.Content>
-                            <TextBlock Text="NEON" FontSize="48" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="White"/>
-                        </effects:MaskedContent.Content>
-                    </effects:MaskedContent>
-
-                    <effects:MaskedContent Width="180" Height="180">
-                        <effects:MaskedContent.Effect>
-                            <pipe:EffectPipeline>
-                                <eff:GaussianBlurEffect Radius="3"/>
-                                <eff:MeshWarpEffect Amplitude="8" Frequency="1.5" Mode="Sine"/>
-                                <eff:HueSaturationLightnessEffect Hue="180" Saturation="1.3" Lightness="0"/>
-                                <eff:GlowEffect Radius="10" Color="Magenta" Intensity="0.7"/>
-                            </pipe:EffectPipeline>
-                        </effects:MaskedContent.Effect>
-                        <effects:MaskedContent.Content>
-                            <Border Background="LinearGradientBrush(45, #FF6B6B, #4ECDC4, #45B7D1)" CornerRadius="8">
-                                <TextBlock Text="Custom Pipeline" FontSize="18" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="White"/>
-                            </Border>
-                        </effects:MaskedContent.Content>
-                    </effects:MaskedContent>
-
-                    <effects:MaskedContent Width="180" Height="180">
-                        <effects:MaskedContent.Effect>
-                            <pipe:EffectPipeline>
-                                <eff:ThresholdEffect Threshold="0.5" HighColor="White" LowColor="Black"/>
-                                <eff:GaussianBlurEffect Radius="2"/>
-                                <eff:GradientMapEffect>
-                                    <eff:GradientMapEffect.Stops>
-                                        <GradientStopCollection>
-                                            <GradientStop Color="#000000" Offset="0"/>
-                                            <GradientStop Color="#FF00FF" Offset="0.5"/>
-                                            <GradientStop Color="#00FFFF" Offset="1"/>
-                                        </GradientStopCollection>
-                                    </eff:GradientMapEffect.Stops>
-                                </eff:GradientMapEffect>
-                            </pipe:EffectPipeline>
-                        </effects:MaskedContent.Effect>
-                        <effects:MaskedContent.Content>
-                            <Image Source="avares://OpenUtau/Assets/portrait_placeholder.png" Stretch="UniformToFill"/>
-                        </effects:MaskedContent.Content>
-                    </effects:MaskedContent>
-                </WrapPanel>
+                <TextBlock Text="EffectPipeline with mix/blend support, chaining multiple effects" 
+                           FontSize="12" Foreground="Gray" TextWrapping="Wrap" MaxWidth="600"/>
             </Border>
 
             <!-- デモ6: マスク＋エフェクト組み合わせ -->
             <Border BorderBrush="Gray" BorderThickness="1" CornerRadius="8" Padding="10">
                 <TextBlock Text="6. Mask + Effect Combos" FontSize="18" FontWeight="SemiBold" Margin="0,0,0,10"/>
-                <WrapPanel ItemWidth="200" ItemHeight="200" Spacing="10">
-                    <!-- 円形マスク + グロー -->
-                    <effects:MaskedContent Width="180" Height="180">
-                        <effects:MaskedContent.Mask>
-                            <masks:ShapeMask Shape="Circle" UniformRadius="True"/>
-                        </effects:MaskedContent.Mask>
-                        <effects:MaskedContent.Effect>
-                            <eff:GlowEffect Radius="20" Color="Gold" Intensity="1.2" Threshold="0.2"/>
-                        </effects:MaskedContent.Effect>
-                        <effects:MaskedContent.Content>
-                            <Image Source="avares://OpenUtau/Assets/portrait_placeholder.png" Stretch="UniformToFill"/>
-                        </effects:MaskedContent.Content>
-                    </effects:MaskedContent>
-
-                    <!-- テキストマスク + ネオン -->
-                    <effects:MaskedContent Width="180" Height="180">
-                        <effects:MaskedContent.Mask>
-                            <masks:TextMask Text="MASK" FontSize="50" FontWeight="Bold"/>
-                        </effects:MaskedContent.Mask>
-                        <effects:MaskedContent.Effect>
-                            <pipe:EffectPipeline>
-                                <eff:HueSaturationLightnessEffect Colorize="True" Saturation="2" Lightness="0.1"/>
-                                <eff:GlowEffect Radius="15" Color="Cyan" Intensity="1.5"/>
-                                <eff:OuterGlowEffect Radius="20" Color="Cyan" Intensity="0.8"/>
-                            </pipe:EffectPipeline>
-                        </effects:MaskedContent.Effect>
-                        <effects:MaskedContent.Content>
-                            <Border Background="LinearGradientBrush(0,0,1,1, #FF0000, #FFFF00, #00FF00, #00FFFF, #0000FF)" />
-                        </effects:MaskedContent.Content>
-                    </effects:MaskedContent>
-
-                    <!-- グラデーションマスク + 歪み -->
-                    <effects:MaskedContent Width="180" Height="180">
-                        <effects:MaskedContent.Mask>
-                            <masks:GradientMask Type="Radial" Center="0.5,0.5">
-                                <masks:GradientMask.Stops>
-                                    <GradientStopCollection>
-                                        <GradientStop Color="#FFFFFFFF" Offset="0"/>
-                                        <GradientStop Color="#00FFFFFF" Offset="0.7"/>
-                                    </GradientStopCollection>
-                                </masks:GradientMask.Stops>
-                            </masks:GradientMask>
-                        </effects:MaskedContent.Mask>
-                        <effects:MaskedContent.Effect>
-                            <eff:MeshWarpEffect Amplitude="20" Frequency="2" Mode="Ripple"/>
-                        </effects:MaskedContent.Effect>
-                        <effects:MaskedContent.Content>
-                            <Image Source="avares://OpenUtau/Assets/noise_texture.png" Stretch="UniformToFill"/>
-                        </effects:MaskedContent.Content>
-                    </effects:MaskedContent>
-
-                    <!-- インタラクティブデモプレースホルダ -->
-                    <Border Background="#2D2D2D" CornerRadius="8" Width="180" Height="180">
-                        <TextBlock Text="Interactive Demo&#x0a;(Bind to ViewModel)" FontSize="16" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="#888" TextAlignment="Center"/>
-                    </Border>
-                </WrapPanel>
+                <TextBlock Text="Any mask + any effect combination, animated parameters supported" 
+                           FontSize="12" Foreground="Gray" TextWrapping="Wrap" MaxWidth="600"/>
             </Border>
 
-            <!-- コントロールパネル -->
+            <!-- API Usage Example -->
             <Border BorderBrush="Gray" BorderThickness="1" CornerRadius="8" Padding="10" Background="#1E1E1E">
-                <TextBlock Text="Live Controls" FontSize="18" FontWeight="SemiBold" Margin="0,0,0,10"/>
-                <StackPanel Spacing="10">
-                    <StackPanel Orientation="Horizontal" Spacing="10">
-                        <TextBlock Text="Blur Radius:" Width="120" VerticalAlignment="Center"/>
-                        <Slider Minimum="0" Maximum="30" Value="{Binding BlurRadius}" Width="200"/>
-                        <TextBlock Text="{Binding BlurRadius, StringFormat='{0:F1}px'}" Width="60" VerticalAlignment="Center"/>
-                    </StackPanel>
-                    <StackPanel Orientation="Horizontal" Spacing="10">
-                        <TextBlock Text="Glow Intensity:" Width="120" VerticalAlignment="Center"/>
-                        <Slider Minimum="0" Maximum="3" Value="{Binding GlowIntensity}" Width="200"/>
-                        <TextBlock Text="{Binding GlowIntensity, StringFormat='{0:F2}'}" Width="60" VerticalAlignment="Center"/>
-                    </StackPanel>
-                    <StackPanel Orientation="Horizontal" Spacing="10">
-                        <TextBlock Text="Warp Amplitude:" Width="120" VerticalAlignment="Center"/>
-                        <Slider Minimum="0" Maximum="50" Value="{Binding WarpAmplitude}" Width="200"/>
-                        <TextBlock Text="{Binding WarpAmplitude, StringFormat='{0:F1}'}" Width="60" VerticalAlignment="Center"/>
-                    </StackPanel>
-                    <StackPanel Orientation="Horizontal" Spacing="10">
-                        <TextBlock Text="Hue Shift:" Width="120" VerticalAlignment="Center"/>
-                        <Slider Minimum="-180" Maximum="180" Value="{Binding HueShift}" Width="200"/>
-                        <TextBlock Text="{Binding HueShift, StringFormat='{0:F0}°'}" Width="60" VerticalAlignment="Center"/>
-                    </StackPanel>
-                </StackPanel>
+                <TextBlock Text="C# Usage Example:" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,10" Foreground="#4ECDC4"/>
+                <TextBlock FontFamily="Consolas" FontSize="12" Foreground="#CCC" TextWrapping="Wrap" Text="
+// Create mask
+var mask = new CompositeMask {
+    Mode = MaskCombineMode.Intersect,
+    Masks = {
+        new ShapeMask { Shape = ShapeType.Circle },
+        new GradientMask { Type = GradientType.Radial, Stops = { new(Color.White, 0), new(Color.Transparent, 1) } }
+    }
+};
+
+// Create effects
+var pipeline = new EffectPipeline {
+    Effects = {
+        new GaussianBlurEffect { Radius = 8 },
+        new HueSaturationLightnessEffect { Hue = 30, Saturation = 1.5 },
+        new GlowEffect { Radius = 15, Color = Colors.Gold, Intensity = 0.8 }
+    }
+};
+
+// Apply to content
+var maskedContent = new MaskedContent {
+    Mask = mask,
+    Effect = pipeline,
+    Content = new Image { Source = myBitmap }
+};
+"/>
             </Border>
         </StackPanel>
     </ScrollViewer>
