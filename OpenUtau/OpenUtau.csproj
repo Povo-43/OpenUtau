@@ -124,6 +124,9 @@
     <Compile Update="Views\TrackColorDialog.axaml.cs">
       <DependentUpon>TrackColorDialog.axaml</DependentUpon>
     </Compile>
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(IsAndroid)' != 'true'">
     <Compile Update="Controls\Effects\MaskedContent.cs">
       <DependentUpon>MaskedContent.cs</DependentUpon>
     </Compile>
@@ -132,7 +135,7 @@
     </Compile>
   </ItemGroup>
 
-  <ItemGroup>
+  <ItemGroup Condition="'$(IsAndroid)' != 'true'">
     <AvaloniaResource Include="Controls\Effects\Shaders\**" />
   </ItemGroup>
   <ItemGroup>
