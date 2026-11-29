@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFrameworks>net10.0;net10.0-windows</TargetFrameworks>
+    <TargetFramework>net10.0-windows</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <IsEffectsProject>true</IsEffectsProject>
@@ -23,12 +23,5 @@
       <DependentUpon>EffectsDemoView.axaml</DependentUpon>
     </Compile>
   </ItemGroup>
-
-  <!-- Exclude from Android builds -->
-  <PropertyGroup Condition="'$(TargetFramework)' == 'net10.0-android36.0'">
-    <TargetFrameworks>net10.0</TargetFrameworks>
-    <NoBuild>true</NoBuild>
-    <NoRestore>true</NoRestore>
-  </PropertyGroup>
 
 </Project>
