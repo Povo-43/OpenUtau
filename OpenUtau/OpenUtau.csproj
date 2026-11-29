@@ -126,7 +126,7 @@
     </Compile>
   </ItemGroup>
 
-  <ItemGroup Condition="'$(IsAndroid)' != 'true'">
+  <ItemGroup Condition="!$([MSBuild]::ValueOrDefault('$(DefineConstants)', '').Contains('ANDROID'))">
     <Compile Update="Controls\Effects\MaskedContent.cs">
       <DependentUpon>MaskedContent.cs</DependentUpon>
     </Compile>
@@ -135,7 +135,7 @@
     </Compile>
   </ItemGroup>
 
-  <ItemGroup Condition="'$(IsAndroid)' != 'true'">
+  <ItemGroup Condition="!$([MSBuild]::ValueOrDefault('$(DefineConstants)', '').Contains('ANDROID'))">
     <AvaloniaResource Include="Controls\Effects\Shaders\**" />
   </ItemGroup>
   <ItemGroup>
