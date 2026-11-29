@@ -126,7 +126,7 @@
     </Compile>
   </ItemGroup>
 
-  <ItemGroup Condition="!$([MSBuild]::ValueOrDefault('$(DefineConstants)', '').Contains('ANDROID'))">
+  <ItemGroup Condition="('$([MSBuild]::GetTargetFrameworkIdentifier($(TargetFramework)))' != 'Android' And '$(TargetFramework)' != 'net10.0')">
     <ProjectReference Include="..\OpenUtau.Effects\OpenUtau.Effects.csproj" />
   </ItemGroup>
   <ItemGroup>
