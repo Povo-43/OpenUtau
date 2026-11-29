@@ -37,7 +37,7 @@
             <Border BorderBrush="Gray" BorderThickness="1" CornerRadius="8" Padding="10">
                 <TextBlock Text="4. Light & Shadow" FontSize="18" FontWeight="SemiBold" Margin="0,0,0,10"/>
                 <TextBlock Text="Glow, DropShadow, OuterGlow, InnerGlow, BevelEmboss" 
-                           FontSize="12" Foreground="Gray" TextWrapping="Wrap" MaxWidth="600"/>
+                           FontSize="12" Forefront="Gray" TextWrapping="Wrap" MaxWidth="600"/>
             </Border>
 
             <!-- デモ5: パイプライン合成 -->
