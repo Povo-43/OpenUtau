@@ -1,8 +1,9 @@
 using System;
 using System.Collections.Generic;
+using Avalonia;
 using Avalonia.Media;
 using OpenUtau.Effects.Masks;
-using OpenUtau.Effects.Effects;
+using OEffects = OpenUtau.Effects.Effects;
 using OpenUtau.Effects.Pipeline;
 
 namespace OpenUtau.Effects {
@@ -148,8 +149,8 @@ namespace OpenUtau.Effects {
         public static GlowEffect Glow(double radius = 10, Color? color = null, double intensity = 1, double threshold = 0) {
             return new GlowEffect { Radius = radius, Color = color ?? Colors.White, Intensity = intensity, Threshold = threshold };
         }
-        public static DropShadowEffect DropShadow(double offsetX = 4, double offsetY = 4, double radius = 5, Color? color = null, double opacity = 0.5) {
-            return new DropShadowEffect { OffsetX = offsetX, OffsetY = offsetY, Radius = radius, Color = color ?? Colors.Black, Opacity = opacity };
+        public static OEffects.DropShadowEffect DropShadow(double offsetX = 4, double offsetY = 4, double radius = 5, Color? color = null, double opacity = 0.5) {
+            return new OEffects.DropShadowEffect { OffsetX = offsetX, OffsetY = offsetY, Radius = radius, Color = color ?? Colors.Black, Opacity = opacity };
         }
         public static OuterGlowEffect OuterGlow(double radius = 8, Color? color = null, double intensity = 0.8) {
             return new OuterGlowEffect { Radius = radius, Color = color ?? Colors.White, Intensity = intensity };
@@ -165,7 +166,7 @@ namespace OpenUtau.Effects {
 
         #region Pipeline Builders
 
-        public static EffectPipeline Pipeline(params IEffect[] effects) {
+        public static EffectPipeline Pipeline(params OEffects.IEffect[] effects) {
             var p = new EffectPipeline();
             foreach (var e in effects) p.Add(e);
             return p;
@@ -218,7 +219,7 @@ namespace OpenUtau.Effects {
             // 実装はプロパティシステム依存
         }
 
-        public static void AnimateEffect(IEffect effect, string propertyName, object from, object to, double durationMs, Func<double, double>? easing = null) {
+        public static void AnimateEffect(OEffects.IEffect effect, string propertyName, object from, object to, double durationMs, Func<double, double>? easing = null) {
             // 実装はプロパティシステム依存
         }
 

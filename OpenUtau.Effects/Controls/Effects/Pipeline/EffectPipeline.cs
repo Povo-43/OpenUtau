@@ -7,19 +7,20 @@ using System.Runtime.CompilerServices;
 using Avalonia;
 using Avalonia.Media;
 using Avalonia.Media.Imaging;
+using OEffects = OpenUtau.Effects.Effects;
 
 namespace OpenUtau.Effects.Pipeline {
     /// <summary>
     /// エフェクトパイプライン（複数エフェクトの連結実行）
     /// </summary>
-    public class EffectPipeline : IEffect, INotifyPropertyChanged {
-        private readonly ObservableCollection<IEffect> _effects = new();
+    public class EffectPipeline : OEffects.IEffect, INotifyPropertyChanged {
+        private readonly ObservableCollection<OEffects.IEffect> _effects = new();
         private bool _isEnabled = true;
         private double _mix = 1;
         private BlendMode _blendMode = BlendMode.Normal;
 
         public string Name => "EffectPipeline";
-        public ObservableCollection<IEffect> Effects => _effects;
+        public ObservableCollection<OEffects.IEffect> Effects => _effects;
 
         public bool IsEnabled {
             get => _isEnabled;
@@ -49,18 +50,18 @@ namespace OpenUtau.Effects.Pipeline {
 
         private void OnCollectionChanged(object? sender, NotifyCollectionChangedEventArgs e) {
             if (e.OldItems != null) {
-                foreach (IEffect eff in e.OldItems) eff.Changed -= OnChildChanged;
+                foreach (OEffects.IEffect eff in e.OldItems) eff.Changed -= OnChildChanged;
             }
             if (e.NewItems != null) {
-                foreach (IEffect eff in e.NewItems) eff.Changed += OnChildChanged;
+                foreach (OEffects.IEffect eff in e.NewItems) eff.Changed += OnChildChanged;
             }
             RaiseChanged();
         }
 
         private void OnChildChanged(object? sender, EventArgs e) => RaiseChanged();
 
-        public void Add(IEffect effect) => _effects.Add(effect);
-        public void Remove(IEffect effect) => _effects.Remove(effect);
+        public void Add(OEffects.IEffect effect) => _effects.Add(effect);
+        public void Remove(OEffects.IEffect effect) => _effects.Remove(effect);
         public void Clear() => _effects.Clear();
 
         public void Apply(WriteableBitmap bitmap, EffectContext context) {

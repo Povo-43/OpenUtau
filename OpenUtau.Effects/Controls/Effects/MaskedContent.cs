@@ -6,7 +6,7 @@ using Avalonia.Controls;
 using Avalonia.Media;
 using Avalonia.Media.Imaging;
 using OpenUtau.Effects.Masks;
-using OpenUtau.Effects.Effects;
+using OEffects = OpenUtau.Effects.Effects;
 using OpenUtau.Effects.Pipeline;
 
 namespace OpenUtau.Effects {
@@ -20,8 +20,8 @@ namespace OpenUtau.Effects {
         public static readonly StyledProperty<IMask?> MaskProperty =
             AvaloniaProperty.Register<MaskedContent, IMask?>(nameof(Mask));
 
-        public static readonly StyledProperty<IEffect?> EffectProperty =
-            AvaloniaProperty.Register<MaskedContent, IEffect?>(nameof(Effect));
+        public static readonly StyledProperty<OEffects.IEffect?> EffectProperty =
+            AvaloniaProperty.Register<MaskedContent, OEffects.IEffect?>(nameof(Effect));
 
         public static readonly StyledProperty<Control?> ContentProperty =
             AvaloniaProperty.Register<MaskedContent, Control?>(nameof(Content));
@@ -44,7 +44,7 @@ namespace OpenUtau.Effects {
             set => SetValue(MaskProperty, value);
         }
 
-        public IEffect? Effect {
+        public OEffects.IEffect? Effect {
             get => GetValue(EffectProperty);
             set => SetValue(EffectProperty, value);
         }
