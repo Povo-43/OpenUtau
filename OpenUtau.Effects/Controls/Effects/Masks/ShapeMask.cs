@@ -61,16 +61,17 @@ namespace OpenUtau.Effects.Masks {
 
         protected override Geometry CreateGeometry(Size size) {
             var rect = _bounds.ToAbsolute(size);
-            return _shape switch {
-                ShapeType.Rectangle => new RectangleGeometry(rect),
-                ShapeType.RoundedRectangle => new RectangleGeometry(rect, _cornerRadius),
-                ShapeType.Circle => {
+            switch (_shape) {
+                case ShapeType.Rectangle:
+                    return new RectangleGeometry(rect);
+                case ShapeType.RoundedRectangle:
+                    return new RectangleGeometry(rect, _cornerRadius);
+                case ShapeType.Circle:
                     double r = _uniformRadius
                         ? Math.Min(rect.Width, rect.Height) / 2
                         : Math.Min(_radiusX * size.Width, _radiusY * size.Height);
                     return new EllipseGeometry(new Rect(rect.Center.X - r, rect.Center.Y - r, r * 2, r * 2));
-                },
-                ShapeType.Ellipse => {
+                case ShapeType.Ellipse:
                     double rx = _uniformRadius
                         ? rect.Width / 2
                         : _radiusX * size.Width;
@@ -78,9 +79,9 @@ namespace OpenUtau.Effects.Masks {
                         ? rect.Height / 2
                         : _radiusY * size.Height;
                     return new EllipseGeometry(new Rect(rect.Center.X - rx, rect.Center.Y - ry, rx * 2, ry * 2));
-                },
-                _ => new RectangleGeometry(rect),
-            };
+                default:
+                    return new RectangleGeometry(rect);
+            }
         }
     }
 
