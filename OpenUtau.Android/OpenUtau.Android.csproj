@@ -36,8 +36,6 @@
   <ItemGroup>
     <AndroidNativeLibrary Include="..\runtimes\android\arm64-v8a\libworldline.so"
                           Abi="arm64-v8a" />
-    <AndroidNativeLibrary Include="..\runtimes\android\arm64-v8a\libonnxruntime.so"
-                          Abi="arm64-v8a" />
   </ItemGroup>
 
   <ItemGroup>
@@ -52,15 +50,6 @@
     <PackageReference Include="ReactiveUI" Version="24.2.0" />
     <PackageReference Include="ReactiveUI.Avalonia" Version="12.1.2" />
   </ItemGroup>
-
-  <!--
-    NOTE: Do NOT add onnxruntime.aar as an AndroidLibrary, and do NOT strip ABIs from the
-    built APK. The NuGet package's own targets provide the arm64-v8a natives, and
-    RuntimeIdentifiers above keeps the APK single-ABI. Deleting entries from a SIGNED apk
-    with `zip -d` rewrites the archive and destroys the APK Signature Scheme v2/v3 blocks,
-    making Android 11+ reject the install with INSTALL_FAILED_INVALID_APK ("package appears
-    invalid") - this is what broke the v0.5.12 and v0.5.13 releases.
-  -->
 
   <ItemGroup>
     <ProjectReference Include="..\OpenUtau.Core\OpenUtau.Core.csproj" />

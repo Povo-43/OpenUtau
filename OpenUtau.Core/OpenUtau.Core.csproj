@@ -62,8 +62,11 @@
     <PackageReference Include="Microsoft.ML.OnnxRuntime.DirectML" Version="1.23.0" />
   </ItemGroup>
   <ItemGroup>
-    <!-- Base OnnxRuntime 1.31.0 includes Android AAR with native libraries for all Android architectures -->
-    <PackageReference Include="Microsoft.ML.OnnxRuntime" Version="1.31.0" />
+    <!-- Base OnnxRuntime 1.31.0 includes Android AAR with native libraries for all Android architectures.
+         On Android, use Microsoft.ML.OnnxRuntime.Managed (no native libs) to avoid pulling in
+         desktop Linux native libs (runtimes/linux-arm64) which are incompatible with Android (GLIBC). -->
+    <PackageReference Include="Microsoft.ML.OnnxRuntime.Managed" Version="1.31.0" Condition="'$(IsAndroid)' == 'true'" />
+    <PackageReference Include="Microsoft.ML.OnnxRuntime" Version="1.31.0" Condition="'$(IsAndroid)' != 'true'" />
     <!-- GPU Linux package only for non-Android Linux builds -->
     <PackageReference Include="Microsoft.ML.OnnxRuntime.Gpu.Linux" Version="1.24.4" Condition="'$([System.Runtime.InteropServices.RuntimeInformation]::IsOSPlatform($([System.Runtime.InteropServices.OSPlatform]::Linux)))' == 'true' AND '$(IsAndroid)' != 'true'" />
     <!-- WebGPU EP only for non-Android macOS builds -->

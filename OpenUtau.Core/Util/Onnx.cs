@@ -31,6 +31,7 @@ namespace OpenUtau.Core {
         static Onnx() {
             try {
                 devices = initializeDevices();
+                Log.Information("ONNX Runtime initialized successfully; {Count} DML device(s) available.", devices.Count);
             } catch (Exception e) {
                 // ONNX Runtime native library (libonnxruntime.so) is not bundled on Android.
                 // Keep the class loadable so the app can start; DiffSinger features simply
