@@ -5,6 +5,7 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <IsEffectsProject>true</IsEffectsProject>
+    <LangVersion>12</LangVersion>
   </PropertyGroup>
 
   <ItemGroup>
