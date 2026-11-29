@@ -36,12 +36,14 @@
   <ItemGroup>
     <AndroidNativeLibrary Include="..\runtimes\android\arm64-v8a\libworldline.so"
                           Abi="arm64-v8a" />
+    <AndroidNativeLibrary Include="..\runtimes\android\arm64-v8a\libonnxruntime.so"
+                          Abi="arm64-v8a" />
   </ItemGroup>
 
   <ItemGroup>
     <PackageReference Include="Avalonia.Android" Version="12.1.3" />
     <PackageReference Include="NAudio.Core" Version="2.2.1" />
-    <PackageReference Include="Microsoft.ML.OnnxRuntime" Version="1.31.0" />
+    <PackageReference Include="Microsoft.ML.OnnxRuntime.Managed" Version="1.31.0" />
     <PackageReference Include="Avalonia.Themes.Fluent" Version="12.1.3" />
     <PackageReference Include="Avalonia.Controls.DataGrid" Version="12.1.2" />
     <PackageReference Include="Avalonia.Controls.ColorPicker" Version="12.1.3" />
@@ -49,14 +51,6 @@
     <PackageReference Include="AvaloniaEdit.TextMate" Version="12.0.0" />
     <PackageReference Include="ReactiveUI" Version="24.2.0" />
     <PackageReference Include="ReactiveUI.Avalonia" Version="12.1.2" />
-  </ItemGroup>
-
-  <!-- Explicitly include the Android AAR from Microsoft.ML.OnnxRuntime which contains
-       the correct Android-native libonnxruntime.so (bionic-linked, arm64-v8a).
-       The package's targets (net9.0-android35.0) don't auto-apply for net10.0-android36.0,
-       so we reference the AAR directly from the NuGet package cache. -->
-  <ItemGroup Condition="'$(IsAndroid)' == 'true'">
-    <AndroidLibrary Include="$(NuGetPackageRoot)Microsoft.ML.OnnxRuntime/1.31.0/runtimes/android/native/onnxruntime.aar" />
   </ItemGroup>
 
   <ItemGroup>
