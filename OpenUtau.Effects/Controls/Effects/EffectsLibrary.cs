@@ -98,24 +98,24 @@ namespace OpenUtau.Effects {
 
         #region Effect Presets
 
-        public static ColorMatrixEffect HueRotate(double degrees) => ColorMatrixEffect.CreateHueRotation(degrees);
-        public static ColorMatrixEffect Saturation(double amount) => ColorMatrixEffect.CreateSaturation(amount);
-        public static ColorMatrixEffect BrightnessContrast(double brightness, double contrast) => ColorMatrixEffect.CreateBrightnessContrast(brightness, contrast);
+        public static OEffects.ColorMatrixEffect HueRotate(double degrees) => OEffects.ColorMatrixEffect.CreateHueRotation(degrees);
+        public static OEffects.ColorMatrixEffect Saturation(double amount) => OEffects.ColorMatrixEffect.CreateSaturation(amount);
+        public static OEffects.ColorMatrixEffect BrightnessContrast(double brightness, double contrast) => OEffects.ColorMatrixEffect.CreateBrightnessContrast(brightness, contrast);
 
-        public static HueSaturationLightnessEffect HSL(double hue = 0, double saturation = 1, double lightness = 0, bool colorize = false) {
-            return new HueSaturationLightnessEffect { Hue = hue, Saturation = saturation, Lightness = lightness, Colorize = colorize };
+        public static OEffects.HueSaturationLightnessEffect HSL(double hue = 0, double saturation = 1, double lightness = 0, bool colorize = false) {
+            return new OEffects.HueSaturationLightnessEffect { Hue = hue, Saturation = saturation, Lightness = lightness, Colorize = colorize };
         }
 
-        public static GradientMapEffect GradientMap(params (double offset, Color color)[] stops) {
-            var e = new GradientMapEffect();
+        public static OEffects.GradientMapEffect GradientMap(params (double offset, Color color)[] stops) {
+            var e = new OEffects.GradientMapEffect();
             foreach (var (offset, color) in stops) e.Stops.Add(new GradientStop(color, offset));
             return e;
         }
 
-        public static GradientMapEffect Rainbow() => GradientMapEffect.CreateRainbow();
-        public static GradientMapEffect Sepia() => GradientMapEffect.CreateSepia();
-        public static GradientMapEffect Thermal() {
-            var e = new GradientMapEffect();
+        public static OEffects.GradientMapEffect Rainbow() => OEffects.GradientMapEffect.CreateRainbow();
+        public static OEffects.GradientMapEffect Sepia() => OEffects.GradientMapEffect.CreateSepia();
+        public static OEffects.GradientMapEffect Thermal() {
+            var e = new OEffects.GradientMapEffect();
             e.Stops.Add(new GradientStop(Colors.Black, 0));
             e.Stops.Add(new GradientStop(Colors.DarkBlue, 0.2));
             e.Stops.Add(new GradientStop(Colors.Blue, 0.4));
@@ -125,41 +125,41 @@ namespace OpenUtau.Effects {
             return e;
         }
 
-        public static PosterizeEffect Posterize(int levels = 4) => new PosterizeEffect { Levels = levels };
-        public static ThresholdEffect Threshold(double threshold = 0.5, Color? high = null, Color? low = null) {
-            return new ThresholdEffect {
+        public static OEffects.PosterizeEffect Posterize(int levels = 4) => new OEffects.PosterizeEffect { Levels = levels };
+        public static OEffects.ThresholdEffect Threshold(double threshold = 0.5, Color? high = null, Color? low = null) {
+            return new OEffects.ThresholdEffect {
                 Threshold = threshold,
                 HighColor = high ?? Colors.White,
                 LowColor = low ?? Colors.Black
             };
         }
 
-        public static GaussianBlurEffect Blur(double radius = 5, int iterations = 1) => new GaussianBlurEffect { Radius = radius, Iterations = iterations };
-        public static MotionBlurEffect MotionBlur(double angle = 0, double distance = 20) => new MotionBlurEffect { Angle = angle, Distance = distance };
-        public static MeshWarpEffect MeshWarp(double amplitude = 20, double frequency = 1, WarpMode mode = WarpMode.Sine) {
-            return new MeshWarpEffect { Amplitude = amplitude, Frequency = frequency, Mode = mode };
+        public static OEffects.GaussianBlurEffect Blur(double radius = 5, int iterations = 1) => new OEffects.GaussianBlurEffect { Radius = radius, Iterations = iterations };
+        public static OEffects.MotionBlurEffect MotionBlur(double angle = 0, double distance = 20) => new OEffects.MotionBlurEffect { Angle = angle, Distance = distance };
+        public static OEffects.MeshWarpEffect MeshWarp(double amplitude = 20, double frequency = 1, OEffects.WarpMode mode = OEffects.WarpMode.Sine) {
+            return new OEffects.MeshWarpEffect { Amplitude = amplitude, Frequency = frequency, Mode = mode };
         }
-        public static RippleEffect Ripple(double amplitude = 10, double frequency = 10, Point? center = null) {
-            return new RippleEffect { Amplitude = amplitude, Frequency = frequency, Center = center ?? new Point(0.5, 0.5) };
+        public static OEffects.RippleEffect Ripple(double amplitude = 10, double frequency = 10, Point? center = null) {
+            return new OEffects.RippleEffect { Amplitude = amplitude, Frequency = frequency, Center = center ?? new Point(0.5, 0.5) };
         }
-        public static PerspectiveTransformEffect Perspective(Point tl, Point tr, Point br, Point bl) {
-            return new PerspectiveTransformEffect { TopLeft = tl, TopRight = tr, BottomRight = br, BottomLeft = bl };
+        public static OEffects.PerspectiveTransformEffect Perspective(Point tl, Point tr, Point br, Point bl) {
+            return new OEffects.PerspectiveTransformEffect { TopLeft = tl, TopRight = tr, BottomRight = br, BottomLeft = bl };
         }
 
-        public static GlowEffect Glow(double radius = 10, Color? color = null, double intensity = 1, double threshold = 0) {
-            return new GlowEffect { Radius = radius, Color = color ?? Colors.White, Intensity = intensity, Threshold = threshold };
+        public static OEffects.GlowEffect Glow(double radius = 10, Color? color = null, double intensity = 1, double threshold = 0) {
+            return new OEffects.GlowEffect { Radius = radius, Color = color ?? Colors.White, Intensity = intensity, Threshold = threshold };
         }
-        public static OEffects.DropShadowEffect DropShadow(double offsetX = 4, double offsetY = 4, double radius = 5, Color? color = null, double opacity = 0.5) {
-            return new OEffects.DropShadowEffect { OffsetX = offsetX, OffsetY = offsetY, Radius = radius, Color = color ?? Colors.Black, Opacity = opacity };
+        public static OEffects.OEffects.DropShadowEffect DropShadow(double offsetX = 4, double offsetY = 4, double radius = 5, Color? color = null, double opacity = 0.5) {
+            return new OEffects.OEffects.DropShadowEffect { OffsetX = offsetX, OffsetY = offsetY, Radius = radius, Color = color ?? Colors.Black, Opacity = opacity };
         }
-        public static OuterGlowEffect OuterGlow(double radius = 8, Color? color = null, double intensity = 0.8) {
-            return new OuterGlowEffect { Radius = radius, Color = color ?? Colors.White, Intensity = intensity };
+        public static OuterOEffects.GlowEffect OuterGlow(double radius = 8, Color? color = null, double intensity = 0.8) {
+            return new OuterOEffects.GlowEffect { Radius = radius, Color = color ?? Colors.White, Intensity = intensity };
         }
-        public static InnerGlowEffect InnerGlow(double radius = 8, Color? color = null, double intensity = 0.5) {
-            return new InnerGlowEffect { Radius = radius, Color = color ?? Colors.White, Intensity = intensity };
+        public static InnerOEffects.GlowEffect InnerGlow(double radius = 8, Color? color = null, double intensity = 0.5) {
+            return new InnerOEffects.GlowEffect { Radius = radius, Color = color ?? Colors.White, Intensity = intensity };
         }
-        public static BevelEmbossEffect Bevel(double depth = 100, double direction = 120, double size = 5) {
-            return new BevelEmbossEffect { Depth = depth, Direction = direction, Size = size };
+        public static OEffects.BevelEmbossEffect Bevel(double depth = 100, double direction = 120, double size = 5) {
+            return new OEffects.BevelEmbossEffect { Depth = depth, Direction = direction, Size = size };
         }
 
         #endregion
@@ -205,8 +205,8 @@ namespace OpenUtau.Effects {
 
         public static EffectPipeline Glitch(double intensity = 10) {
             return Pipeline(
-                MeshWarp(intensity, 3, WarpMode.Sine),
-                ColorMatrixEffect.CreateHueRotation(15),
+                MeshWarp(intensity, 3, OEffects.WarpMode.Sine),
+                OEffects.ColorMatrixEffect.CreateHueRotation(15),
                 Threshold(0.5, Colors.Cyan, Colors.Red)
             );
         }
