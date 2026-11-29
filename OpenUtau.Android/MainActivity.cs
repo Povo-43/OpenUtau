@@ -80,6 +80,20 @@ public class MainActivity : AvaloniaMainActivity {
 
     protected override void OnStop() {
         base.OnStop();
+        // バックグラウンドに回った時点でオートセーブする。Android では
+        // フォアグラウンド維持が保証されないため、30秒タイマーだけでは
+        // 保存チャンスを逃しやすい。UIスレッドに投げて実行する。
+        try {
+            Avalonia.Threading.Dispatcher.UIThread.Post(() => {
+                try {
+                    OpenUtau.Core.DocManager.Inst?.AutoSave();
+                } catch (Exception ex) {
+                    Log.Error(ex, "Autosave on background failed.");
+                }
+            });
+        } catch (Exception ex) {
+            Log.Error(ex, "Failed to schedule autosave on background.");
+        }
         Log.Information("MainActivity.OnStop.");
     }
 

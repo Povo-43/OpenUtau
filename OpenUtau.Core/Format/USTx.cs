@@ -123,7 +123,7 @@ namespace OpenUtau.Core.Format {
             }
         }
 
-        public static void AutoSave(string filePath, UProject project) {
+        public static bool AutoSave(string filePath, UProject project) {
             try {
                 project.ustxVersion = kUstxVersion;
                 project.BeforeSave();
@@ -131,8 +131,10 @@ namespace OpenUtau.Core.Format {
                 project.AfterSave();
                 Preferences.Default.RecoveryPath = filePath;
                 Preferences.Save();
+                return true;
             } catch (Exception ex) {
                 Log.Error(ex, $"Failed to autosave: {filePath}");
+                return false;
             }
         }
 

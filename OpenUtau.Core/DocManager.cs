@@ -219,7 +219,10 @@ namespace OpenUtau.Core {
         // Validation owed by the commands since the last frame, merged into one.
         ValidateOptions? pendingValidate;
         UCommandGroup? savedPoint = null;
-        UCommandGroup? autosavedPoint = null;
+        // Document revision at the last successful autosave. Compared by value
+        // (not by undo-queue reference) so transient, non-undoable changes are
+        // detected too. Only advanced when the write actually succeeded.
+        long autosavedRevision = 0;
         public bool Recovered { get; set; } = false; // Flag to not overwrite backup file
 
         public bool ChangesSaved {
@@ -260,27 +263,35 @@ namespace OpenUtau.Core {
             if (Project == null) {
                 return;
             }
-            if (undoQueue.LastOrDefault() == autosavedPoint) {
+            if (Revision.Value == autosavedRevision) {
                 Log.Information("Autosave skipped.");
                 return;
             }
             try {
                 bool untitled = string.IsNullOrEmpty(Project.FilePath);
-                if (untitled) {
-                    Directory.CreateDirectory(PathManager.Inst.BackupsPath);
-                }
-                string dir = untitled
-                    ? PathManager.Inst.BackupsPath
-                    : Path.GetDirectoryName(Project.FilePath);
                 string filename = untitled
                     ? "Untitled"
                     : Path.GetFileNameWithoutExtension(Project.FilePath);
-
-                string backup = Path.Join(dir, filename + "-autosave.ustx");
-                Log.Information($"Autosave {backup}.");
-                Format.Ustx.AutoSave(backup, Project);
-                Log.Information($"Autosaved {backup}.");
-                autosavedPoint = undoQueue.LastOrDefault();
+                // Always keep a writable fallback in the app-private Backups
+                // dir: on Android the project may live in a read-only SAF
+                // location, and the first candidate can fail to write.
+                Directory.CreateDirectory(PathManager.Inst.BackupsPath);
+                var candidates = untitled
+                    ? new[] { Path.Join(PathManager.Inst.BackupsPath, filename + "-autosave.ustx") }
+                    : new[] {
+                        Path.Join(Path.GetDirectoryName(Project.FilePath) ?? "", filename + "-autosave.ustx"),
+                        Path.Join(PathManager.Inst.BackupsPath, filename + "-autosave.ustx"),
+                    };
+                foreach (var backup in candidates) {
+                    Log.Information($"Autosave {backup}.");
+                    if (Format.Ustx.AutoSave(backup, Project)) {
+                        Log.Information($"Autosaved {backup}.");
+                        autosavedRevision = Revision.Value;
+                        return;
+                    }
+                }
+                // Do not advance autosavedRevision: retry on the next tick.
+                Log.Error($"Autosave failed for all candidate paths of {filename}.");
             } catch (Exception e) {
                 Log.Error(e, "Autosave failed.");
             }
@@ -325,7 +336,6 @@ namespace OpenUtau.Core {
                     undoGroup = null;
                     pendingValidate = null;
                     savedPoint = null;
-                    autosavedPoint = null;
                     Project = notification.project;
                     playPosTick = 0;
                     rangeStartTick = 0;
@@ -334,6 +344,7 @@ namespace OpenUtau.Core {
                     RenderView.Inst.ForgetAll();
                     Pipeline.DocumentSnapshotStore.Inst.ForgetAll();
                     BumpRevision();
+                    autosavedRevision = Revision.Value;
                     DiffSingerRealCurveScheduler.CancelAll();
                 } else if (cmd is PhonemizedNotification) {
                     // Phonemized output is document content (UPhoneme list);
