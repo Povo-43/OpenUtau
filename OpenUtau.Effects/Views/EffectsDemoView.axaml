@@ -28,16 +28,16 @@
 
             <!-- デモ3: ブラー・歪み -->
             <Border BorderBrush="Gray" BorderThickness="1" CornerRadius="8" Padding="10">
-                <TextBlock Text="3. Blur & Distort" FontSize="18" FontWeight="SemiBold" Margin="0,0,0,10"/>
+                <TextBlock Text="3. Blur &amp; Distort" FontSize="18" FontWeight="SemiBold" Margin="0,0,0,10"/>
                 <TextBlock Text="GaussianBlur, MotionBlur, MeshWarp (Sine/Ripple/Twist), Ripple, PerspectiveTransform" 
                            FontSize="12" Foreground="Gray" TextWrapping="Wrap" MaxWidth="600"/>
             </Border>
 
             <!-- デモ4: 光学効果 -->
             <Border BorderBrush="Gray" BorderThickness="1" CornerRadius="8" Padding="10">
-                <TextBlock Text="4. Light & Shadow" FontSize="18" FontWeight="SemiBold" Margin="0,0,0,10"/>
+                <TextBlock Text="4. Light &amp; Shadow" FontSize="18" FontWeight="SemiBold" Margin="0,0,0,10"/>
                 <TextBlock Text="Glow, DropShadow, OuterGlow, InnerGlow, BevelEmboss" 
-                           FontSize="12" Forefront="Gray" TextWrapping="Wrap" MaxWidth="600"/>
+                           FontSize="12" Foreground="Gray" TextWrapping="Wrap" MaxWidth="600"/>
             </Border>
 
             <!-- デモ5: パイプライン合成 -->
@@ -47,9 +47,9 @@
                            FontSize="12" Foreground="Gray" TextWrapping="Wrap" MaxWidth="600"/>
             </Border>
 
-            <!-- デモ6: マスク＋エフェクト組み合わせ -->
+            <!-- デモ6: マスク+エフェクト組み合わせ -->
             <Border BorderBrush="Gray" BorderThickness="1" CornerRadius="8" Padding="10">
-                <TextBlock Text="6. Mask + Effect Combos" FontSize="18" FontWeight="SemiBold" Margin="0,0,0,10"/>
+                <TextBlock Text="6. Mask &amp; Effect Combos" FontSize="18" FontWeight="SemiBold" Margin="0,0,0,10"/>
                 <TextBlock Text="Any mask + any effect combination, animated parameters supported" 
                            FontSize="12" Foreground="Gray" TextWrapping="Wrap" MaxWidth="600"/>
             </Border>
