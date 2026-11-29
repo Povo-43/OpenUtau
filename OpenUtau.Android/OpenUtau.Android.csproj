@@ -36,6 +36,8 @@
   <ItemGroup>
     <AndroidNativeLibrary Include="..\runtimes\android\arm64-v8a\libworldline.so"
                           Abi="arm64-v8a" />
+    <AndroidNativeLibrary Include="..\runtimes\android\arm64-v8a\libonnxruntime.so"
+                          Abi="arm64-v8a" />
   </ItemGroup>
 
   <ItemGroup>
