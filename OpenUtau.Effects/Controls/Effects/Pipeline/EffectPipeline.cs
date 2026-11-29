@@ -8,7 +8,7 @@ using Avalonia;
 using Avalonia.Media;
 using Avalonia.Media.Imaging;
 
-namespace OpenUtau.Controls.Effects.Pipeline {
+namespace OpenUtau.Effects.Pipeline {
     /// <summary>
     /// エフェクトパイプライン（複数エフェクトの連結実行）
     /// </summary>

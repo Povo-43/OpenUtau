@@ -2,11 +2,11 @@ using System;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using Avalonia.Media;
-using OpenUtau.Controls.Effects.Masks;
-using OpenUtau.Controls.Effects.Effects;
-using OpenUtau.Controls.Effects.Pipeline;
+using OpenUtau.Effects.Masks;
+using OpenUtau.Effects.Effects;
+using OpenUtau.Effects.Pipeline;
 
-namespace OpenUtau.ViewModels {
+namespace OpenUtau.Effects.ViewModels {
     public class EffectsDemoViewModel : INotifyPropertyChanged {
         private double _blurRadius = 8;
         private double _glowIntensity = 0.8;

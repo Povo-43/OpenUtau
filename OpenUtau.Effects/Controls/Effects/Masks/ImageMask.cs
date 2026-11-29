@@ -4,7 +4,7 @@ using Avalonia.Media;
 using Avalonia.Media.Imaging;
 using Avalonia.Platform;
 
-namespace OpenUtau.Controls.Effects.Masks {
+namespace OpenUtau.Effects.Masks {
     /// <summary>
     /// 画像のアルファチャンネルをマスクとして使用
     /// </summary>

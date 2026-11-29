@@ -3,7 +3,7 @@ using Avalonia;
 using Avalonia.Media;
 using Avalonia.Markup.Xaml;
 
-namespace OpenUtau.Controls.Effects.Masks {
+namespace OpenUtau.Effects.Masks {
     /// <summary>
     /// パスデータ（SVG Path Data / StreamGeometry）からマスクを生成
     /// </summary>

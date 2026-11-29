@@ -1,11 +1,11 @@
 using System;
 using System.Collections.Generic;
 using Avalonia.Media;
-using OpenUtau.Controls.Effects.Masks;
-using OpenUtau.Controls.Effects.Effects;
-using OpenUtau.Controls.Effects.Pipeline;
+using OpenUtau.Effects.Masks;
+using OpenUtau.Effects.Effects;
+using OpenUtau.Effects.Pipeline;
 
-namespace OpenUtau.Controls.Effects {
+namespace OpenUtau.Effects {
     /// <summary>
     /// エフェクト・マスクのプリセットライブラリとヘルパー
     /// </summary>

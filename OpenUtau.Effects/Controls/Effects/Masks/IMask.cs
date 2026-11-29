@@ -2,7 +2,7 @@ using System;
 using Avalonia;
 using Avalonia.Media;
 
-namespace OpenUtau.Controls.Effects.Masks {
+namespace OpenUtau.Effects.Masks {
     /// <summary>
     /// マスクのインターフェース。任意のジオメトリでクリッピング領域を定義する。
     /// </summary>

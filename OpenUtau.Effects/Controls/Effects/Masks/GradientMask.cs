@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using Avalonia;
 using Avalonia.Media;
 
-namespace OpenUtau.Controls.Effects.Masks {
+namespace OpenUtau.Effects.Masks {
     /// <summary>
     /// グラデーションマスク（リニア・ラジアル・コニカル・スイープ）
     /// </summary>

@@ -4,7 +4,7 @@ using System.Runtime.CompilerServices;
 using Avalonia;
 using Avalonia.Media;
 
-namespace OpenUtau.Controls.Effects.Masks {
+namespace OpenUtau.Effects.Masks {
     /// <summary>
     /// マスクの基底クラス。INotifyPropertyChanged と Changed イベントを実装。
     /// </summary>

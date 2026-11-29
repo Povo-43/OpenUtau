@@ -5,7 +5,7 @@ using System.Collections.Specialized;
 using Avalonia;
 using Avalonia.Media;
 
-namespace OpenUtau.Controls.Effects.Masks {
+namespace OpenUtau.Effects.Masks {
     /// <summary>
     /// 複数のマスクを合成するマスク
     /// </summary>

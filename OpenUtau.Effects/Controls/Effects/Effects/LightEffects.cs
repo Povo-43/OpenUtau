@@ -3,7 +3,7 @@ using Avalonia;
 using Avalonia.Media;
 using Avalonia.Media.Imaging;
 
-namespace OpenUtau.Controls.Effects.Effects {
+namespace OpenUtau.Effects.Effects {
     /// <summary>
     /// グローエフェクト（発光・ぼかし合成）
     /// </summary>

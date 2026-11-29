@@ -1,9 +1,9 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:effects="clr-namespace:OpenUtau.Controls.Effects"
-             x:Class="OpenUtau.Views.EffectsDemoView"
+             xmlns:effects="clr-namespace:OpenUtau.Effects.Controls"
+             x:Class="OpenUtau.Effects.Views.EffectsDemoView"
              x:DataType="vm:EffectsDemoViewModel"
-             xmlns:vm="clr-namespace:OpenUtau.ViewModels">
+             xmlns:vm="clr-namespace:OpenUtau.Effects.ViewModels">
 
     <ScrollViewer>
         <StackPanel Margin="20" Spacing="20">

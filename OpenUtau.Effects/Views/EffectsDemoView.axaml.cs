@@ -1,7 +1,7 @@
 using Avalonia.Controls;
 using Avalonia.Markup.Xaml;
 
-namespace OpenUtau.Views {
+namespace OpenUtau.Effects.Views {
     public partial class EffectsDemoView : UserControl {
         public EffectsDemoView() {
             InitializeComponent();

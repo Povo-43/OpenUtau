@@ -127,16 +127,7 @@
   </ItemGroup>
 
   <ItemGroup Condition="!$([MSBuild]::ValueOrDefault('$(DefineConstants)', '').Contains('ANDROID'))">
-    <Compile Update="Controls\Effects\MaskedContent.cs">
-      <DependentUpon>MaskedContent.cs</DependentUpon>
-    </Compile>
-    <Compile Update="Views\EffectsDemoView.axaml.cs">
-      <DependentUpon>EffectsDemoView.axaml</DependentUpon>
-    </Compile>
-  </ItemGroup>
-
-  <ItemGroup Condition="!$([MSBuild]::ValueOrDefault('$(DefineConstants)', '').Contains('ANDROID'))">
-    <AvaloniaResource Include="Controls\Effects\Shaders\**" />
+    <ProjectReference Include="..\OpenUtau.Effects\OpenUtau.Effects.csproj" />
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Update="Resources\Resources.resx">

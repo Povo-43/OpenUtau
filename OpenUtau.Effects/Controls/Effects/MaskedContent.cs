@@ -5,11 +5,11 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Media;
 using Avalonia.Media.Imaging;
-using OpenUtau.Controls.Effects.Masks;
-using OpenUtau.Controls.Effects.Effects;
-using OpenUtau.Controls.Effects.Pipeline;
+using OpenUtau.Effects.Masks;
+using OpenUtau.Effects.Effects;
+using OpenUtau.Effects.Pipeline;
 
-namespace OpenUtau.Controls.Effects {
+namespace OpenUtau.Effects {
     /// <summary>
     /// マスク・エフェクト適用コンテンツコントロール
     /// 任意のVisualにマスクとエフェクトを適用して描画
