@@ -124,6 +124,16 @@
     <Compile Update="Views\TrackColorDialog.axaml.cs">
       <DependentUpon>TrackColorDialog.axaml</DependentUpon>
     </Compile>
+    <Compile Update="Controls\Effects\MaskedContent.cs">
+      <DependentUpon>MaskedContent.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Views\EffectsDemoView.axaml.cs">
+      <DependentUpon>EffectsDemoView.axaml</DependentUpon>
+    </Compile>
+  </ItemGroup>
+
+  <ItemGroup>
+    <AvaloniaResource Include="Controls\Effects\Shaders\**" />
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Update="Resources\Resources.resx">
