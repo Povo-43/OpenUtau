@@ -98,24 +98,24 @@ namespace OpenUtau.Effects {
 
         #region Effect Presets
 
-        public static OEffects.ColorMatrixEffect HueRotate(double degrees) => OEffects.ColorMatrixEffect.CreateHueRotation(degrees);
-        public static OEffects.ColorMatrixEffect Saturation(double amount) => OEffects.ColorMatrixEffect.CreateSaturation(amount);
-        public static OEffects.ColorMatrixEffect BrightnessContrast(double brightness, double contrast) => OEffects.ColorMatrixEffect.CreateBrightnessContrast(brightness, contrast);
+        public static OpenUtau.Effects.Effects.ColorMatrixEffect HueRotate(double degrees) => OpenUtau.Effects.Effects.ColorMatrixEffect.CreateHueRotation(degrees);
+        public static OpenUtau.Effects.Effects.ColorMatrixEffect Saturation(double amount) => OpenUtau.Effects.Effects.ColorMatrixEffect.CreateSaturation(amount);
+        public static OpenUtau.Effects.Effects.ColorMatrixEffect BrightnessContrast(double brightness, double contrast) => OpenUtau.Effects.Effects.ColorMatrixEffect.CreateBrightnessContrast(brightness, contrast);
 
-        public static OEffects.HueSaturationLightnessEffect HSL(double hue = 0, double saturation = 1, double lightness = 0, bool colorize = false) {
-            return new OEffects.HueSaturationLightnessEffect { Hue = hue, Saturation = saturation, Lightness = lightness, Colorize = colorize };
+        public static OpenUtau.Effects.Effects.HueSaturationLightnessEffect HSL(double hue = 0, double saturation = 1, double lightness = 0, bool colorize = false) {
+            return new OpenUtau.Effects.Effects.HueSaturationLightnessEffect { Hue = hue, Saturation = saturation, Lightness = lightness, Colorize = colorize };
         }
 
-        public static OEffects.GradientMapEffect GradientMap(params (double offset, Color color)[] stops) {
-            var e = new OEffects.GradientMapEffect();
+        public static OpenUtau.Effects.Effects.GradientMapEffect GradientMap(params (double offset, Color color)[] stops) {
+            var e = new OpenUtau.Effects.Effects.GradientMapEffect();
             foreach (var (offset, color) in stops) e.Stops.Add(new GradientStop(color, offset));
             return e;
         }
 
-        public static OEffects.GradientMapEffect Rainbow() => OEffects.GradientMapEffect.CreateRainbow();
-        public static OEffects.GradientMapEffect Sepia() => OEffects.GradientMapEffect.CreateSepia();
-        public static OEffects.GradientMapEffect Thermal() {
-            var e = new OEffects.GradientMapEffect();
+        public static OpenUtau.Effects.Effects.GradientMapEffect Rainbow() => OpenUtau.Effects.Effects.GradientMapEffect.CreateRainbow();
+        public static OpenUtau.Effects.Effects.GradientMapEffect Sepia() => OpenUtau.Effects.Effects.GradientMapEffect.CreateSepia();
+        public static OpenUtau.Effects.Effects.GradientMapEffect Thermal() {
+            var e = new OpenUtau.Effects.Effects.GradientMapEffect();
             e.Stops.Add(new GradientStop(Colors.Black, 0));
             e.Stops.Add(new GradientStop(Colors.DarkBlue, 0.2));
             e.Stops.Add(new GradientStop(Colors.Blue, 0.4));
@@ -125,48 +125,48 @@ namespace OpenUtau.Effects {
             return e;
         }
 
-        public static OEffects.PosterizeEffect Posterize(int levels = 4) => new OEffects.PosterizeEffect { Levels = levels };
-        public static OEffects.ThresholdEffect Threshold(double threshold = 0.5, Color? high = null, Color? low = null) {
-            return new OEffects.ThresholdEffect {
+        public static OpenUtau.Effects.Effects.PosterizeEffect Posterize(int levels = 4) => new OpenUtau.Effects.Effects.PosterizeEffect { Levels = levels };
+        public static OpenUtau.Effects.Effects.ThresholdEffect Threshold(double threshold = 0.5, Color? high = null, Color? low = null) {
+            return new OpenUtau.Effects.Effects.ThresholdEffect {
                 Threshold = threshold,
                 HighColor = high ?? Colors.White,
                 LowColor = low ?? Colors.Black
             };
         }
 
-        public static OEffects.GaussianBlurEffect Blur(double radius = 5, int iterations = 1) => new OEffects.GaussianBlurEffect { Radius = radius, Iterations = iterations };
-        public static OEffects.MotionBlurEffect MotionBlur(double angle = 0, double distance = 20) => new OEffects.MotionBlurEffect { Angle = angle, Distance = distance };
-        public static OEffects.MeshWarpEffect MeshWarp(double amplitude = 20, double frequency = 1, OEffects.WarpMode mode = OEffects.WarpMode.Sine) {
-            return new OEffects.MeshWarpEffect { Amplitude = amplitude, Frequency = frequency, Mode = mode };
+        public static OpenUtau.Effects.Effects.GaussianBlurEffect Blur(double radius = 5, int iterations = 1) => new OpenUtau.Effects.Effects.GaussianBlurEffect { Radius = radius, Iterations = iterations };
+        public static OpenUtau.Effects.Effects.MotionBlurEffect MotionBlur(double angle = 0, double distance = 20) => new OpenUtau.Effects.Effects.MotionBlurEffect { Angle = angle, Distance = distance };
+        public static OpenUtau.Effects.Effects.MeshWarpEffect MeshWarp(double amplitude = 20, double frequency = 1, OpenUtau.Effects.Effects.WarpMode mode = OpenUtau.Effects.Effects.WarpMode.Sine) {
+            return new OpenUtau.Effects.Effects.MeshWarpEffect { Amplitude = amplitude, Frequency = frequency, Mode = mode };
         }
-        public static OEffects.RippleEffect Ripple(double amplitude = 10, double frequency = 10, Point? center = null) {
-            return new OEffects.RippleEffect { Amplitude = amplitude, Frequency = frequency, Center = center ?? new Point(0.5, 0.5) };
+        public static OpenUtau.Effects.Effects.RippleEffect Ripple(double amplitude = 10, double frequency = 10, Point? center = null) {
+            return new OpenUtau.Effects.Effects.RippleEffect { Amplitude = amplitude, Frequency = frequency, Center = center ?? new Point(0.5, 0.5) };
         }
-        public static OEffects.PerspectiveTransformEffect Perspective(Point tl, Point tr, Point br, Point bl) {
-            return new OEffects.PerspectiveTransformEffect { TopLeft = tl, TopRight = tr, BottomRight = br, BottomLeft = bl };
+        public static OpenUtau.Effects.Effects.PerspectiveTransformEffect Perspective(Point tl, Point tr, Point br, Point bl) {
+            return new OpenUtau.Effects.Effects.PerspectiveTransformEffect { TopLeft = tl, TopRight = tr, BottomRight = br, BottomLeft = bl };
         }
 
-        public static OEffects.GlowEffect Glow(double radius = 10, Color? color = null, double intensity = 1, double threshold = 0) {
-            return new OEffects.GlowEffect { Radius = radius, Color = color ?? Colors.White, Intensity = intensity, Threshold = threshold };
+        public static OpenUtau.Effects.Effects.GlowEffect Glow(double radius = 10, Color? color = null, double intensity = 1, double threshold = 0) {
+            return new OpenUtau.Effects.Effects.GlowEffect { Radius = radius, Color = color ?? Colors.White, Intensity = intensity, Threshold = threshold };
         }
-        public static OEffects.OEffects.DropShadowEffect DropShadow(double offsetX = 4, double offsetY = 4, double radius = 5, Color? color = null, double opacity = 0.5) {
-            return new OEffects.OEffects.DropShadowEffect { OffsetX = offsetX, OffsetY = offsetY, Radius = radius, Color = color ?? Colors.Black, Opacity = opacity };
+        public static OpenUtau.Effects.Effects.OpenUtau.Effects.Effects.DropShadowEffect DropShadow(double offsetX = 4, double offsetY = 4, double radius = 5, Color? color = null, double opacity = 0.5) {
+            return new OpenUtau.Effects.Effects.OpenUtau.Effects.Effects.DropShadowEffect { OffsetX = offsetX, OffsetY = offsetY, Radius = radius, Color = color ?? Colors.Black, Opacity = opacity };
         }
-        public static OuterOEffects.GlowEffect OuterGlow(double radius = 8, Color? color = null, double intensity = 0.8) {
-            return new OuterOEffects.GlowEffect { Radius = radius, Color = color ?? Colors.White, Intensity = intensity };
+        public static OuterOpenUtau.Effects.Effects.GlowEffect OuterGlow(double radius = 8, Color? color = null, double intensity = 0.8) {
+            return new OuterOpenUtau.Effects.Effects.GlowEffect { Radius = radius, Color = color ?? Colors.White, Intensity = intensity };
         }
-        public static InnerOEffects.GlowEffect InnerGlow(double radius = 8, Color? color = null, double intensity = 0.5) {
-            return new InnerOEffects.GlowEffect { Radius = radius, Color = color ?? Colors.White, Intensity = intensity };
+        public static InnerOpenUtau.Effects.Effects.GlowEffect InnerGlow(double radius = 8, Color? color = null, double intensity = 0.5) {
+            return new InnerOpenUtau.Effects.Effects.GlowEffect { Radius = radius, Color = color ?? Colors.White, Intensity = intensity };
         }
-        public static OEffects.BevelEmbossEffect Bevel(double depth = 100, double direction = 120, double size = 5) {
-            return new OEffects.BevelEmbossEffect { Depth = depth, Direction = direction, Size = size };
+        public static OpenUtau.Effects.Effects.BevelEmbossEffect Bevel(double depth = 100, double direction = 120, double size = 5) {
+            return new OpenUtau.Effects.Effects.BevelEmbossEffect { Depth = depth, Direction = direction, Size = size };
         }
 
         #endregion
 
         #region Pipeline Builders
 
-        public static EffectPipeline Pipeline(params OEffects.IEffect[] effects) {
+        public static EffectPipeline Pipeline(params OpenUtau.Effects.Effects.IEffect[] effects) {
             var p = new EffectPipeline();
             foreach (var e in effects) p.Add(e);
             return p;
@@ -205,8 +205,8 @@ namespace OpenUtau.Effects {
 
         public static EffectPipeline Glitch(double intensity = 10) {
             return Pipeline(
-                MeshWarp(intensity, 3, OEffects.WarpMode.Sine),
-                OEffects.ColorMatrixEffect.CreateHueRotation(15),
+                MeshWarp(intensity, 3, OpenUtau.Effects.Effects.WarpMode.Sine),
+                OpenUtau.Effects.Effects.ColorMatrixEffect.CreateHueRotation(15),
                 Threshold(0.5, Colors.Cyan, Colors.Red)
             );
         }
@@ -219,7 +219,7 @@ namespace OpenUtau.Effects {
             // 実装はプロパティシステム依存
         }
 
-        public static void AnimateEffect(OEffects.IEffect effect, string propertyName, object from, object to, double durationMs, Func<double, double>? easing = null) {
+        public static void AnimateEffect(OpenUtau.Effects.Effects.IEffect effect, string propertyName, object from, object to, double durationMs, Func<double, double>? easing = null) {
             // 実装はプロパティシステム依存
         }
 
